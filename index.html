@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="theme-color" content="#F4F5F9">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230B7A78'/><path d='M11 8v16l13-8z' fill='white'/></svg>">
 <title>গল্প স্টুডিও — GOLPO ENGINE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,8 +12,8 @@
 <script>try{if(localStorage.getItem('gp_theme')==='dark')document.documentElement.dataset.theme='dark'}catch(_){}</script>
 <style>
 :root{
---primary:#F0364F;--primary-hover:#D92640;--primary-ring:rgba(240,54,79,.22);--gold:#E9BC74;
---soft-red:rgba(240,54,79,.13);--soft-red-border:rgba(240,54,79,.32);
+--primary:#14A89F;--primary-hover:#0E8F88;--primary-ring:rgba(20,168,159,.22);--gold:#E9BC74;
+--soft-red:rgba(20,168,159,.13);--soft-red-border:rgba(20,168,159,.32);
 --page-bg:#090A0F;--card-bg:#12141C;--subtle:#181B25;--muted-bg:#1F2330;
 --text:#ECEEF5;--muted:#99A1B6;--dim:#656D84;--border:rgba(255,255,255,.075);--border-strong:rgba(255,255,255,.17);
 --term-bg:#07080C;--term-head:#10121A;
@@ -32,7 +33,7 @@ color-scheme:dark;
 html,body{overflow-x:hidden;width:100%}
 html{background:var(--page-bg)}
 body{color:var(--text);min-height:100dvh;padding:0 12px calc(82px + env(safe-area-inset-bottom));line-height:1.5;-webkit-font-smoothing:antialiased}
-body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(70% 45% at 15% -5%,rgba(240,54,79,.16),transparent 70%),radial-gradient(55% 40% at 100% 0%,rgba(233,188,116,.08),transparent 70%),var(--page-bg)}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(70% 45% at 15% -5%,rgba(20,168,159,.16),transparent 70%),radial-gradient(55% 40% at 100% 0%,rgba(233,188,116,.08),transparent 70%),var(--page-bg)}
 .icon{width:17px;height:17px;flex-shrink:0;display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .icon-sm{width:14px;height:14px}.icon-lg{width:20px;height:20px}
 button,a{font-family:var(--sans);transition:transform .18s var(--ease),background-color .2s,border-color .2s,color .2s,opacity .2s,box-shadow .25s,filter .2s}
@@ -49,7 +50,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 .brand-left{display:flex;align-items:center;gap:8px;min-width:0;flex-shrink:1}
 .btn-back-top{display:none;align-items:center;gap:4px;background:var(--muted-bg);border:0;color:var(--text);font-size:12px;font-weight:700;min-height:32px;padding:4px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
 .btn-back-top.show{display:inline-flex}
-.brand-gem{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border-radius:9px;background:var(--soft-red);box-shadow:0 0 22px -4px rgba(240,54,79,.6)}
+.brand-gem{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;border-radius:9px;background:var(--soft-red);box-shadow:0 0 22px -4px rgba(20,168,159,.6)}
 .brand-gem svg{width:19px;height:19px}
 .brand-title{font-size:13.5px;font-weight:800;letter-spacing:.02em;display:flex;align-items:center;gap:6px;white-space:nowrap}
 .badge-tag{font-size:9.5px;font-weight:800;color:#1A1206;background:linear-gradient(135deg,#F6D79C,#D9A455);padding:1px 7px;border-radius:5px;letter-spacing:.06em}
@@ -92,7 +93,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 .count-badge{font-size:11px;font-weight:700;color:var(--primary);background:var(--soft-red);padding:1px 7px;border-radius:999px;margin-left:4px}
 .count-badge:empty{display:none}
 
-.bundle-box{border:1.5px dashed var(--border-strong);background:radial-gradient(120% 100% at 50% 0%,rgba(240,54,79,.09),transparent 65%),var(--subtle);border-radius:16px;padding:18px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;transition:border-color .25s,box-shadow .25s}
+.bundle-box{border:1.5px dashed var(--border-strong);background:radial-gradient(120% 100% at 50% 0%,rgba(20,168,159,.09),transparent 65%),var(--subtle);border-radius:16px;padding:18px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;transition:border-color .25s,box-shadow .25s}
 .bundle-box.dragover{border-color:var(--primary);box-shadow:0 0 0 4px var(--primary-ring)}
 .bundle-t{font-size:14.5px;font-weight:800}
 .bundle-s{font-size:11.5px;color:var(--muted)}
@@ -116,7 +117,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 .actions-row{display:flex;gap:8px;margin-top:6px}
 .btn-cta{min-height:48px;border-radius:14px;font-size:13.5px;font-weight:800;border:1px solid transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 10px;position:relative;overflow:hidden}
 .btn-cta:active:not(:disabled){transform:scale(.97)}
-.btn-start{flex:1.5;background:linear-gradient(135deg,#FF4A5F,#C9142F);color:#fff;box-shadow:0 10px 26px -10px rgba(240,54,79,.9)}
+.btn-start{flex:1.5;background:linear-gradient(135deg,#12998F,#0A5F66);color:#fff;box-shadow:0 10px 26px -10px rgba(20,168,159,.9)}
 .btn-start:not(:disabled)::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);animation:sheen 4.5s var(--ease) infinite}
 @keyframes sheen{0%,65%{left:-60%}100%{left:140%}}
 .btn-start .icon{fill:currentColor;stroke:none;width:15px;height:15px}
@@ -127,7 +128,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 .btn-cta:disabled{opacity:.38;cursor:not-allowed;box-shadow:none}
 
 .monitor-panel{position:relative;overflow:hidden}
-.monitor-panel.live{border-color:var(--soft-red-border);box-shadow:0 0 40px -16px rgba(240,54,79,.55),var(--shadow)}
+.monitor-panel.live{border-color:var(--soft-red-border);box-shadow:0 0 40px -16px rgba(20,168,159,.55),var(--shadow)}
 .monitor-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .status-badge{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:800;color:var(--success);min-width:0}
 .status-badge.running{color:var(--text)}
@@ -137,14 +138,14 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 .status-dot.running{background:var(--primary);animation:pulse-ring 1.6s infinite}
 .status-dot.failed{background:var(--danger)}
 .status-dot.idle{background:var(--dim)}
-@keyframes pulse-ring{0%{box-shadow:0 0 0 0 rgba(240,54,79,.6)}70%{box-shadow:0 0 0 9px rgba(240,54,79,0)}100%{box-shadow:0 0 0 0 rgba(240,54,79,0)}}
+@keyframes pulse-ring{0%{box-shadow:0 0 0 0 rgba(20,168,159,.6)}70%{box-shadow:0 0 0 9px rgba(20,168,159,0)}100%{box-shadow:0 0 0 0 rgba(20,168,159,0)}}
 #metricPercent{font-weight:800;font-size:20px;color:var(--gold);font-variant-numeric:tabular-nums}
 .clock-row{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:8px 0 10px}
 .big-clock{font-family:var(--mono);font-size:34px;font-weight:600;line-height:1.1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .clock-label{font-size:10.5px;color:var(--dim);font-weight:700}
 .clock-note{font-size:11px;color:var(--muted);text-align:right;font-weight:600}
 .progress-track{background:var(--muted-bg);height:8px;border-radius:999px;overflow:hidden;margin-bottom:11px}
-.progress-bar{background:linear-gradient(90deg,#C9142F,#F0364F 55%,#E9BC74);height:100%;width:0%;border-radius:999px;transition:width .7s var(--ease);position:relative;overflow:hidden}
+.progress-bar{background:linear-gradient(90deg,#0A5F66,#14A89F 55%,#E9BC74);height:100%;width:0%;border-radius:999px;transition:width .7s var(--ease);position:relative;overflow:hidden}
 .live .progress-bar::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);animation:flow 1.6s linear infinite}
 @keyframes flow{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 .monitor-foot{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--muted);gap:8px;flex-wrap:wrap}
@@ -177,7 +178,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 .engine.run{color:var(--primary);border-color:var(--soft-red-border);background:var(--soft-red);animation:breathe 1.8s ease-in-out infinite}
 .engine.ok{color:var(--success);border-color:var(--soft-green-border);background:var(--soft-green)}
 .engine.fail{color:var(--danger);border-color:var(--soft-danger-border);background:var(--soft-danger)}
-@keyframes breathe{50%{box-shadow:0 0 14px -3px rgba(240,54,79,.7)}}
+@keyframes breathe{50%{box-shadow:0 0 14px -3px rgba(20,168,159,.7)}}
 
 .terminal-box{background:var(--term-bg);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
 .terminal-box.fullscreen{position:fixed;inset:10px;z-index:950;display:flex;flex-direction:column}
@@ -273,7 +274,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 .btn-modal{min-height:40px;padding:6px 18px;font-size:12.5px;font-weight:700;border-radius:999px;border:none;cursor:pointer}
 .btn-modal-cancel{background:var(--muted-bg);color:var(--text)}
 .btn-modal-primary{background:var(--primary);color:#fff}
-.btn-modal-danger{background:#D9304A;color:#fff}
+.btn-modal-danger{background:#0E8F88;color:#fff}
 .meta-box{background:var(--subtle);border:1px solid var(--border);border-radius:12px;padding:10px;font-size:12px;color:var(--text)}
 .meta-row{display:flex;justify-content:space-between;margin-bottom:5px;gap:8px;overflow-wrap:anywhere}
 .meta-row:last-child{margin-bottom:0}
@@ -301,8 +302,8 @@ body{padding:18px 18px 30px}
 .item-card{animation:none}
 @media (max-width:430px){.controls-grid{grid-template-columns:minmax(0,1fr)}.btn-cta{font-size:13px}}
 :root[data-theme="light"]{
---primary:#D7142F;--primary-hover:#B80F27;--primary-ring:rgba(215,20,47,.16);--gold:#9A6512;
---soft-red:#FFEFF1;--soft-red-border:#FFCDD4;
+--primary:#0B7A78;--primary-hover:#086462;--primary-ring:rgba(11,122,120,.16);--gold:#9A6512;
+--soft-red:#E6F6F4;--soft-red-border:#B5E1DC;
 --page-bg:#F4F5F9;--card-bg:#FFFFFF;--subtle:#F6F7FB;--muted-bg:#ECEEF4;
 --text:#131722;--muted:#5A6479;--dim:#8B94A8;--border:rgba(15,23,42,.09);--border-strong:rgba(15,23,42,.18);
 --term-bg:#FFFFFF;--term-head:#F6F7FB;
@@ -352,7 +353,7 @@ color-scheme:light;
 <div class="app-shell">
   <aside class="desktop-nav">
     <div class="sidebar-brand">
-      <div style="width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#FF4A5F,#C9142F);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;">⚡</div>
+      <div style="width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#12998F,#0A5F66);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;">⚡</div>
       <div><div style="font-size:13.5px;font-weight:800;">GOLPO ENGINE</div><div style="font-size:11px;color:var(--muted);">20x GitHub Cloud</div></div>
     </div>
     <button class="dnav-btn active" id="dnavStudio" onclick="navigateTo('studio')">▶ Studio</button>
@@ -366,7 +367,7 @@ color-scheme:light;
     <header class="top-header">
       <div class="brand-left">
         <button class="btn-back-top" id="btnTopBack" onclick="goBack()">◀ Back</button>
-        <span class="brand-gem" id="brandGem"><svg viewBox="0 0 32 32"><path d="M7 4.5v23a1.5 1.5 0 0 0 2.3 1.3l19-11.5a1.5 1.5 0 0 0 0-2.6L9.3 3.2A1.5 1.5 0 0 0 7 4.5z" fill="#F0364F"/><path d="M14 11.5v9l7.5-4.5z" fill="#fff"/></svg></span>
+        <span class="brand-gem" id="brandGem"><svg viewBox="0 0 32 32"><path d="M7 4.5v23a1.5 1.5 0 0 0 2.3 1.3l19-11.5a1.5 1.5 0 0 0 0-2.6L9.3 3.2A1.5 1.5 0 0 0 7 4.5z" fill="#14A89F"/><path d="M14 11.5v9l7.5-4.5z" fill="#fff"/></svg></span>
         <div class="brand-title">GOLPO ENGINE <span class="badge-tag">PRO</span></div>
       </div>
       <div class="header-chips">
