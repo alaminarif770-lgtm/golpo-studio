@@ -21,7 +21,8 @@ def unpack():
 def prepare():
     slug, m = unpack(); snd = glob.glob('inputs/sound.*'); t = time.time(); P = draw.Page(slug, 640, 360); end = P.q.evaluate('END'); N = int(end * FPS)
     for i in range(6): P.jpg(end * (i + .5) / 6)                                    # every sixth of the film opens without an error
-    P.close(); s = secs(snd[0]) if snd else None; print('film %.2f s, sound %s, opened in %.0f s' % (end, s, time.time() - t))
+    P.close(); s = secs(snd[0]) if snd else None; print('film %.2f s, sound %s, opened in %.0f s, drawn by %s' % (end, s, time.time() - t, P.gpu))
+    if os.environ.get('GITHUB_ACTIONS') and 'llvmpipe' not in P.gpu: print('::warning::Mesa is missing, drawing is about 4 times slower')
     if s is None: raise SystemExit('PROBLEM: inputs/sound.* is missing')
     if abs(s - end) > 1.0: raise SystemExit('PROBLEM: the film is %.1f s, the sound %.1f s' % (end, s))
     size = max(20, min(60, N // MAX // 3 + 1)); seg = [[a, min(N, a + size)] for a in range(0, N, size)]; k = min(MAX, len(seg)); os.makedirs('plan', exist_ok=True)
@@ -49,7 +50,7 @@ def pieces(slug, todo, seg):
 
 
 def part(k):
-    slug, _ = unpack(); pl = json.load(open('plan/plan.json')); os.makedirs('seg', exist_ok=True); mine = list(range(k, len(pl['seg']), pl['machines'])); w = min(int(os.environ.get('WORKERS') or os.cpu_count() or 2), len(mine)); t = time.time()
+    slug, _ = unpack(); pl = json.load(open('plan/plan.json')); os.makedirs('seg', exist_ok=True); mine = list(range(k, len(pl['seg']), pl['machines'])); w = min(int(os.environ.get('WORKERS') or 3), len(mine)); t = time.time()   # 2 to 4 workers are equally fast on 4 cores
     ps = [subprocess.Popen([sys.executable, __file__, 'pieces', slug, json.dumps(mine[i::w]), json.dumps(pl['seg'])]) for i in range(w)]; bad = sum(p.wait() != 0 for p in ps); n = sum(pl['seg'][i][1] - pl['seg'][i][0] for i in mine)
     print('MACHINE %d: %d frames, %d workers, %.0f s, %.2f frames/s' % (k, n, w, time.time() - t, n / (time.time() - t)))
     if bad: raise SystemExit('PROBLEM: %d workers failed' % bad)

@@ -12,6 +12,9 @@ concurrency:
   cancel-in-progress: false
 env:
   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+  LIBGL_ALWAYS_SOFTWARE: '1'
+  GALLIUM_DRIVER: llvmpipe
+  EGL_PLATFORM: surfaceless
 jobs:
   prepare:
     runs-on: ubuntu-24.04
@@ -29,6 +32,9 @@ jobs:
             for i in 1 2 3; do curl -fsSL --retry 3 --max-time 180 -o /tmp/ff.tar.xz https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz && break; sleep 5; done
             mkdir -p /tmp/ff && tar -xJf /tmp/ff.tar.xz -C /tmp/ff --strip-components=1 && sudo cp /tmp/ff/bin/ffmpeg /tmp/ff/bin/ffprobe /usr/local/bin/
           fi
+          # Mesa draws 4 times faster than Chrome's own software drawing. A slow Ubuntu mirror must not hold us up: at most 3 minutes, then without it.
+          M="libegl1 libegl-mesa0 libgl1-mesa-dri libgles2"
+          dpkg -s $M >/dev/null 2>&1 && echo "mesa is there" || timeout 90 sudo apt-get install -y -qq --no-install-recommends $M >/dev/null 2>&1 || { timeout 60 sudo apt-get update -qq; timeout 90 sudo apt-get install -y -qq --no-install-recommends $M >/dev/null; } || true
           google-chrome --version; nproc
       - name: Plan the pieces
         id: p

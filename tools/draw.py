@@ -16,7 +16,15 @@ class Page:
             extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map, '.js': 'text/javascript'}
             def log_message(self, *a): pass
         s.srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(H, directory=ROOT)); threading.Thread(target=s.srv.serve_forever, daemon=True).start()
-        s.p = sync_playwright().start(); o = dict(args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-proxy-server']); s.b = s.p.chromium.launch(channel='chrome', **o) if os.environ.get('GITHUB_ACTIONS') else s.p.chromium.launch(**o); s.q = s.b.new_page(); bad = []
+        s.p = sync_playwright().start(); SW = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']; ci = bool(os.environ.get('GITHUB_ACTIONS'))
+        # measured on GitHub, 30 Dec 2026: Mesa (gl-egl) draws 4.3 times as fast as SwiftShader; without Mesa we fall back
+        for fl in ([['--use-gl=angle', '--use-angle=gl-egl'], SW] if ci else [SW]):
+            s.b = s.p.chromium.launch(args=fl + ['--ignore-gpu-blocklist', '--no-proxy-server'], **(dict(channel='chrome') if ci else {})); t = s.b.new_page()
+            s.gpu = t.evaluate("(()=>{const x=document.createElement('canvas').getContext('webgl2');return x?String(x.getParameter((x.getExtension('WEBGL_debug_renderer_info')||{}).UNMASKED_RENDERER_WEBGL||x.RENDERER)):''})()"); t.close()
+            if s.gpu: break
+            s.b.close()
+        else: raise SystemExit('PROBLEM: no WebGL here')
+        s.q = s.b.new_page(); bad = []
         s.q.on('console', lambda m: bad.append(m.text) if m.type == 'error' else None); s.q.goto('http://127.0.0.1:%d/page.html?ep=%s&w=%d&h=%d' % (s.srv.server_address[1], ep, w, h))
         for _ in range(360):
             if s.q.evaluate('window.READY||window.ERR||0'): break
