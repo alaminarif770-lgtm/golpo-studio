@@ -27,7 +27,7 @@ export class Tube{constructor(n,m,material,parent){this.n=n;this.m=m;const g=thi
    for(let j=1;j<m-1;j++){I.push(0,j+1,j);const o=(n-1)*m;I.push(o,o+j,o+j+1)}
    g.setIndex(I);this.mesh=mesh(g,material,null,parent);this.mesh.frustumCulled=false}
   set(pts,rad,ref=V(0,0,1)){const n=this.n,m=this.m,t=V(),u=V(),w=V();
-   for(let i=0;i<n;i++){t.subVectors(pts[Math.min(n-1,i+1)],pts[Math.max(0,i-1)]).normalize();u.crossVectors(ref,t);if(u.lengthSq()<1e-4)u.set(1,0,0);u.normalize();w.crossVectors(t,u).normalize();
+   for(let i=0;i<n;i++){t.subVectors(pts[Math.min(n-1,i+1)],pts[Math.max(0,i-1)]).normalize();u.crossVectors(Array.isArray(ref)?ref[i]:ref,t);if(u.lengthSq()<1e-4)u.set(1,0,0);u.normalize();w.crossVectors(t,u).normalize();
     const r=rad[i],a=Array.isArray(r)?r[0]:r,b=Array.isArray(r)?r[1]:r;
     for(let j=0;j<m;j++){const q=j/m*Math.PI*2,c=Math.cos(q)*a,s=Math.sin(q)*b,k=(i*m+j)*3;this.p[k]=pts[i].x+u.x*c+w.x*s;this.p[k+1]=pts[i].y+u.y*c+w.y*s;this.p[k+2]=pts[i].z+u.z*c+w.z*s}}
    this.g.attributes.position.needsUpdate=true;this.g.computeVertexNormals()}}

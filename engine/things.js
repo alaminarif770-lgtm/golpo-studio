@@ -1,0 +1,11 @@
+// things.js: things for the hand. Every function gives an EMPTY thing lying ready for p.put(thing, hand): its z runs along the grip, y to the wrist. Take one, change its colour, never build it again. New ones: here + one line in references/things.md
+import {T,mat,mesh,box,tube} from './lib.js';
+const PI=Math.PI,g0=(S,...c)=>{const g=new T.Group();S.add(g);c.forEach(q=>g.add(q));return g};
+const cyl=(a,b,h,c,p=[0,0,0],rx=PI/2)=>{const q=mesh(new T.CylinderGeometry(a,b,h,28),typeof c==='string'?mat(c):c,p);q.rotation.x=rx;return q};
+export const torch=(S,{c='#3b4652'}={})=>g0(S,cyl(.019,.019,.15,c),cyl(.033,.021,.05,'#c9ccd2',[0,0,.095]),cyl(.029,.029,.006,mat('#fff3c0',{em:'#ffe9a0',ei:1}),[0,0,.122]));            // grip {r:.019}, light goes along +z
+export const phone=(S,{c='#1d2027',on=.8}={})=>g0(S,mesh(box(.012,.145,.072),mat(c)),mesh(box(.002,.13,.062),mat('#9fd0ff',{em:'#8fc4ff',ei:on}),[-.0068,0,0]));                             // grip {r:.016}, rot [0,PI,0]: screen to the owner
+export const key=(S,{c='#d8b24a'}={})=>g0(S,cyl(.003,.003,.05,c,[0,-.032,0],0),mesh(new T.TorusGeometry(.012,.004,8,20),mat(c),[0,.004,0]),mesh(box(.004,.012,.012),mat(c),[0,-.05,.007]));  // grip {kind:'pinch'}, scale 1.7 to be seen
+export const cup=(S,{c='#f4f0e6',band='#2f6fb0'}={})=>g0(S,cyl(.034,.026,.085,c),cyl(.0345,.0345,.012,band,[0,0,.025]));                                                                       // grip {r:.031}
+export function bag(S,{c='#b0472f',band='#e8d2a0',strap='#5a3a22'}={}){const G=g0(S),M=mat(strap);tube([[0,0,-.07],[0,0,-.045],[0,0,.045],[0,0,.07]],.009,M,G,10);for(const s of[-1,1])tube([[0,0,s*.068],[0,-.05,s*.082],[0,-.11,s*.085]],.008,M,G,10);mesh(box(.12,.22,.34),mat(c),[0,-.22,0],G);mesh(box(.125,.03,.345),mat(band),[0,-.17,0],G);return G} // grip {r:.010}
+export const pole=(S,{c='#c9ccd2',h=3,r=.021}={})=>{const q=cyl(r,r,h,c,[0,h/2,0],0);S.add(q);return q};                                                                                          // hold {at, axis:V(0,1,0), r}
+export function wheel(S,{c='#22252b',R=.20}={}){const G=g0(S),M=mat(c);mesh(new T.TorusGeometry(R,.016,14,48),M,null,G);for(const a of[0,2.1,4.2]){const q=mesh(box(.02,R,.016),M,[Math.sin(a)*R/2,Math.cos(a)*R/2,0],G);q.rotation.z=-a}return G} // hold ring(wheel,R,.016,-1.2) right hand, +1.2 left hand

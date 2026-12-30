@@ -46,4 +46,4 @@ function draw(t,fade=1){R.setRenderTarget(rt);R.setClearColor(0,1);R.clear();R.r
  go(mC,ld);go(mF,null)}
 
 export function expose(frame,END,CUTS){const go=t=>{const f=frame(t);cam.updateProjectionMatrix();draw(t,f===undefined?1:f)};
- window.frame=t=>{go(t);return R.domElement.toDataURL('image/jpeg',.96)};window.END=END;window.CUTS=CUTS;window.READY=true}
+ window.frame=t=>{go(t);return R.domElement.toDataURL('image/jpeg',.96)};window.move=t=>{const f=frame(t);cam.updateProjectionMatrix();cam.updateMatrixWorld(true);return f};window.CAMP=()=>[...cam.position.toArray(),cam.fov];window.INVIEW=(x,y,z)=>{const p=V(x,y,z).project(cam);return p.z<1&&Math.abs(p.x)<1&&Math.abs(p.y)<1};window.END=END;window.CUTS=CUTS;window.READY=true}

@@ -1,0 +1,8 @@
+"""thumb.py: a thumbnail = one picture of the 3D scene + few big words.
+    python3 tools/thumb.py EPISODE T OUT.jpg words.html      T = the moment the episode keeps for it (100, 101 ...), words.html = the words (HTML/CSS on 1280x720, font Bangla)
+Makes OUT.jpg (1280x720, under 2 MB) and OUT_small.jpg (as it looks in the phone's list: judge THAT one)."""
+import sys, os, base64; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import draw, cv2, numpy as np
+ep, t, out, words = sys.argv[1:5]; P = draw.Page(ep, 1920, 1080); j = P.jpg(float(t)); f = cv2.imdecode(np.frombuffer(j, np.uint8), 1); f = cv2.resize(f, (1280, 720), interpolation=cv2.INTER_AREA); b64 = base64.b64encode(cv2.imencode('.png', f)[1].tobytes()).decode()
+q = P.b.new_page(viewport=dict(width=1280, height=720)); q.goto('http://127.0.0.1:%d/page.html?ep=none' % P.srv.server_address[1]); font = base64.b64encode(open(draw.ROOT + '/assets/Bangla.ttf', 'rb').read()).decode()
+q.set_content('<style>@font-face{font-family:Bangla;src:url(data:font/ttf;base64,%s)}*{margin:0;box-sizing:border-box}body{width:1280px;height:720px;overflow:hidden;position:relative;font-family:Bangla;background:url(data:image/png;base64,%s)}</style>' % (font, b64) + open(words, encoding='utf8').read()); q.evaluate('document.fonts.ready.then(()=>1)'); q.wait_for_timeout(400); g = cv2.imdecode(np.frombuffer(q.screenshot(), np.uint8), 1); P.close()
+cv2.imwrite(out, g, [1, 93]); cv2.imwrite(out.replace('.jpg', '_small.jpg'), cv2.resize(g, (320, 180), interpolation=cv2.INTER_AREA), [1, 92]); print('OK', out, os.path.getsize(out) // 1024, 'KB')

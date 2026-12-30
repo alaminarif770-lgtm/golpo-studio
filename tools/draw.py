@@ -54,7 +54,7 @@ def main(a):
         print('DONE', k, 'of', n, 'frames', N); P.close(); return
     w = {'stills': 1280, 'strip': 640, 'zoom': 1920}[a[0]]; P = Page(a[1], w, w * 9 // 16); L = []
     mark = lambda f, t: cv2.putText(f, '%.2f' % t, (6, 20), 0, .6, (255, 255, 255), 1)
-    if a[0] == 'stills': [L.append(mark(cv2.resize(P.img(t), (960, 540), interpolation=3), t)) for t in map(float, a[3].split(','))]; sheet(L, 2, a[2])
+    if a[0] == 'stills': [(L.append(mark(cv2.resize(P.img(t), (960, 540), interpolation=3), t)), print(t, P.q.evaluate('JSON.stringify(window.MISS||0)'))) for t in map(float, a[3].split(','))]; sheet(L, 2, a[2])
     elif a[0] == 'strip':
         t0, t1 = (float(a[4]), float(a[5])) if len(a) > 5 else (0, P.q.evaluate('END')); d = float(a[3])
         for i in range(int((t1 - t0) / d)): L.append(mark(cv2.resize(P.img(t0 + i * d), (384, 216), interpolation=3), t0 + i * d))
