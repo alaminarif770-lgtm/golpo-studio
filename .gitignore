@@ -1,0 +1,6 @@
+__pycache__/
+seg/
+plan/
+out/
+list.txt
+episodes/
