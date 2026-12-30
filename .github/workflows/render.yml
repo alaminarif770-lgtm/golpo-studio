@@ -30,11 +30,13 @@ jobs:
             mkdir -p /tmp/ff && tar -xJf /tmp/ff.tar.xz -C /tmp/ff --strip-components=1 && sudo cp /tmp/ff/bin/ffmpeg /tmp/ff/bin/ffprobe /usr/local/bin/
           fi
           google-chrome --version; nproc
-      - id: p
+      - name: Plan the pieces
+        id: p
         run: python3 tools/server.py prepare
-      - uses: actions/upload-artifact@v4
+      - name: Keep the plan
+        uses: actions/upload-artifact@v4
         with: { name: plan, path: plan/, retention-days: 3, overwrite: true }
-  draw:
+  render:
     needs: prepare
     runs-on: ubuntu-24.04
     timeout-minutes: 120
@@ -46,21 +48,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - *setup
-      - uses: actions/download-artifact@v4
+      - name: Fetch files
+        uses: actions/download-artifact@v4
         with: { name: plan, path: plan/ }
-      - run: python3 tools/server.py part ${{ matrix.k }}
-      - uses: actions/upload-artifact@v4
+      - name: Draw the frames
+        run: python3 tools/server.py part ${{ matrix.k }}
+      - name: Keep the pieces
+        uses: actions/upload-artifact@v4
         with: { name: 'seg-${{ matrix.k }}', path: 'seg/*.mp4', retention-days: 3, overwrite: true, compression-level: 0 }
-  join:
-    needs: [prepare, draw]
+  finalize:
+    needs: [prepare, render]
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - *setup
-      - uses: actions/download-artifact@v4
+      - name: Fetch files
+        uses: actions/download-artifact@v4
         with: { name: plan, path: plan/ }
-      - uses: actions/download-artifact@v4
+      - name: Fetch files
+        uses: actions/download-artifact@v4
         with: { pattern: 'seg-*', merge-multiple: true, path: seg/ }
       - name: Join, check, publish
         env:
@@ -68,5 +75,5 @@ jobs:
           TAG: v${{ github.run_number }}-${{ needs.prepare.outputs.slug }}
         run: |
           python3 tools/server.py join
-          NOTE=$(tail -1 out/check.txt)
+          NOTE=$(cat out_note.txt)
           gh release view "$TAG" >/dev/null 2>&1 && gh release upload "$TAG" out/* --clobber || gh release create "$TAG" out/* --title "$TAG" --notes "$NOTE"

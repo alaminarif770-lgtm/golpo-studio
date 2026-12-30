@@ -73,7 +73,9 @@ def join():
     if dark: bad.append('%d black frames, first at %.1f s' % (len(dark), dark[0] / FPS))
     v = subprocess.run(['ffmpeg', '-hide_banner', '-i', film, '-af', 'volumedetect', '-vn', '-f', 'null', '-'], capture_output=True, text=True).stderr; mean = float(re.search(r'mean_volume: (-?[\d.]+)', v)[1])
     if mean < -35: bad.append('the sound is nearly silent (%.0f dB)' % mean)
-    draw.sheet(pic, 4, 'out/sheet.jpg'); open('out/check.txt', 'w').write('\n'.join(['PROBLEM: ' + b for b in bad] + ['frames %d, %.1f s, sound %.1f dB' % (i, i / FPS, mean), 'RESULT: ' + ('PROBLEM' if bad else 'OK')]) + '\n'); print(open('out/check.txt').read())
+    draw.sheet(pic, 4, 'out/qa_sheet.jpg'); open('out/qa_log.txt', 'w').write('\n'.join(['PROBLEM: ' + b for b in bad] + ['frames %d, %.1f s, sound %.1f dB' % (i, i / FPS, mean), 'RESULT: ' + ('PROBLEM' if bad else 'OK')]) + '\n'); print(open('out/qa_log.txt').read())
+    import base64; shutil.copy('episodes/%s/meta.json' % slug, 'out/meta.json'); sub = {k: m.get(k) for k in ('slug', 'title', 'title_options', 'description', 'tags')}
+    open('out_note.txt', 'w').write(('QA PROBLEM: look at qa_log.txt' if bad else '20 machines, checked: OK') + '\n\n<!--GOLPO_META:' + base64.b64encode(json.dumps(sub, ensure_ascii=False).encode()).decode() + '-->\n')
     for t in ('thumbA.jpg', 'thumbB.jpg'):
         if os.path.exists('episodes/%s/%s' % (slug, t)): shutil.copy('episodes/%s/%s' % (slug, t), 'out/')
 
